@@ -1,0 +1,4 @@
+anthropic>=2.14.0
+flask>=3.1
+twilio>=9.13
+gunicorn>=23.0
