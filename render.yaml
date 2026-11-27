@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: whatsapp-ai-bot
+    runtime: python
+    plan: free
+    branch: claude/eager-heisenberg-f4a2l7
+    rootDir: whatsapp-ai-bot
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn -w 1 --threads 8 -b 0.0.0.0:$PORT bot:app
+    healthCheckPath: /
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: TWILIO_ACCOUNT_SID
+        sync: false
+      - key: TWILIO_AUTH_TOKEN
+        sync: false
+      - key: ALLOWED_NUMBERS
+        sync: false
+      - key: TWILIO_WHATSAPP_FROM
+        value: whatsapp:+14155238886
